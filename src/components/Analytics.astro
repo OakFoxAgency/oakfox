@@ -2,8 +2,8 @@
 // Cookieless first-party tracking: page journeys and actions, reported to
 // /api/t.php by /track.js (source: oakfox-ops/tracking/track.src.js, shared with
 // CubTrack, TrailFox, Chester Romans and Béarla go Gaeilge). Nothing is stored on
-// the visitor's device and no third party is involved (Google Analytics, in
-// ConsentBanner, still only loads after "Accept"). Forms report conversions
+// the visitor's device and no third party is involved. Google Analytics and its
+// consent banner were removed on 30 Nov 2026. Forms report conversions
 // through window.oakfoxTrack('contact'), as before. Raise ?v= when track.js changes.
 ---
 <script is:inline defer src="/track.js?v=2"></script>

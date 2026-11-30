@@ -8,7 +8,6 @@ import '../styles/global.css';
 import { ClientRouter } from 'astro:transitions';
 import Header from '../components/Header.astro';
 import Footer from '../components/Footer.astro';
-import ConsentBanner from '../components/ConsentBanner.astro';
 import Analytics from '../components/Analytics.astro';
 
 interface Props {
@@ -183,8 +182,27 @@ const jsonLd = {
       <slot />
     </main>
     <Footer />
-    {import.meta.env.PROD && <ConsentBanner />}
     <script>
+      // ----- Google Analytics and its consent banner were removed on 30 Nov 2026
+      //       (the banner was the most-tapped control on the site, and nothing here
+      //       read Google Analytics any more). This clears what they left in a
+      //       returning visitor's browser: the choice and Google's cookies. -------
+      (function clearOldAnalytics() {
+        try {
+          localStorage.removeItem('oakfox-consent');
+          for (const part of document.cookie.split(';')) {
+            const name = part.split('=')[0].trim();
+            if (name === '_ga' || name.startsWith('_ga_')) {
+              for (const domain of ['', '; domain=.oakfox.co.uk', '; domain=oakfox.co.uk']) {
+                document.cookie = name + '=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/' + domain;
+              }
+            }
+          }
+        } catch {
+          // Storage can be blocked; there is nothing to clear then.
+        }
+      })();
+
       import { bootMotion } from '../scripts/motion.ts';
       import { bootTransitions } from '../scripts/transitions.ts';
 
