@@ -1,0 +1,116 @@
+---
+title: "WCAG 2.2 for Small Business Websites: The Nine New Rules in Plain English"
+seoTitle: "WCAG 2.2 Checklist for Small Business Websites"
+description: "A plain-English WCAG 2.2 checklist for small business websites: the nine new success criteria, the six that count at level AA, and how to check each one."
+date: 2026-12-03
+category: "Web Design"
+author: "OakFox"
+tags: ["accessibility", "wcag", "wcag 2.2", "checklist", "small business"]
+draft: false
+faq:
+  - q: "What is WCAG?"
+    a: "WCAG stands for the Web Content Accessibility Guidelines, the international standard from W3C for making websites usable by disabled people. WCAG 2.2 has 13 guidelines under four principles: perceivable, operable, understandable and robust. Each guideline has testable success criteria at three levels, A, AA and AAA. We build every site to AA."
+  - q: "What are the new success criteria in WCAG 2.2?"
+    a: "There are nine. Six are at levels A and AA: Focus Not Obscured (Minimum), Dragging Movements, Target Size (Minimum), Consistent Help, Redundant Entry and Accessible Authentication (Minimum). Three are at AAA: Focus Not Obscured (Enhanced), Focus Appearance and Accessible Authentication (Enhanced). One old criterion, 4.1.1 Parsing, was removed."
+  - q: "What does WCAG 2.2 AA mean?"
+    a: "It means a site meets every level A and level AA success criterion in WCAG 2.2. Compared with WCAG 2.1 AA, that adds six criteria: two at level A and four at AA. Level AAA criteria sit on top and aren't part of AA. AA is the level we build every site to."
+  - q: "Is there a WCAG 2.2 checklist PDF?"
+    a: "W3C's own checklist is a web page, not a PDF: How to Meet WCAG (Quick Reference). You can filter it by version and by level, including a filter for only the criteria added in 2.2, and it gives you a link to share the view you've chosen. The table in this article covers the nine new criteria on one screen."
+  - q: "My site was built to WCAG 2.1. Do I need to do anything for 2.2?"
+    a: "Check the six new A and AA criteria. W3C says the 2.1 success criteria are not changed in 2.2, so earlier work still counts, and content that conforms to 2.2 also conforms to 2.1 and 2.0. For most small sites the new checks that matter are button size, sticky bars hiding the keyboard focus, and login forms."
+---
+
+WCAG 2.2 adds nine success criteria to WCAG 2.1, and only six of them are at levels A and AA, which together make up the AA standard we build every site to. For a small business website the WCAG 2.2 checklist is short: nothing sticky may hide the keyboard focus, anything you drag needs a click alternative, buttons need to be at least 24 by 24 pixels, help sits in the same place on every page, forms don't ask for the same thing twice, and logging in doesn't depend on memory or puzzles.
+
+Here is the whole list on one screen. The "what it asks" column follows W3C's own summaries in [What's New in WCAG 2.2](https://www.w3.org/WAI/standards-guidelines/wcag/new-in-22/).
+
+## The WCAG 2.2 checklist: nine new criteria
+
+| Criterion | Level | What it asks | Applies to a small site when |
+| --- | --- | --- | --- |
+| 2.4.11 Focus Not Obscured (Minimum) | AA | When an item gets keyboard focus, it is at least partially visible | You have a sticky header, cookie banner or chat button |
+| 2.5.7 Dragging Movements | AA | For any action that involves dragging, provide a simple pointer alternative | You have a carousel, slider or drag-to-reorder list |
+| 2.5.8 Target Size (Minimum) | AA | Targets meet a minimum size or have sufficient spacing around them | Always |
+| 3.2.6 Consistent Help | A | Put help in the same place when it is on multiple pages | You repeat contact details or a chat option across pages |
+| 3.3.7 Redundant Entry | A | Don't ask for the same information twice in the same session | You have a checkout or a booking form with several steps |
+| 3.3.8 Accessible Authentication (Minimum) | AA | Don't make people solve, recall or transcribe something to log in | You have customer or member logins |
+| 2.4.12 Focus Not Obscured (Enhanced) | AAA | When an item gets keyboard focus, it is fully visible | Optional at AA |
+| 2.4.13 Focus Appearance | AAA | Use a focus indicator of sufficient size and contrast | Optional at AA |
+| 3.3.9 Accessible Authentication (Enhanced) | AAA | Don't make people recognise objects or images to log in | Optional at AA |
+
+## What is WCAG, and what changed in 2.2?
+
+The Web Content Accessibility Guidelines are the international standard for accessible websites. According to [W3C's overview](https://www.w3.org/WAI/standards-guidelines/wcag/), WCAG 2.2 has 13 guidelines organised under four principles (perceivable, operable, understandable and robust), and each guideline has testable success criteria at three levels: A, AA and AAA.
+
+WCAG 2.2 was published on 5 October 2023, with an update on 12 December 2024. It adds nine success criteria to WCAG 2.1 and changes none of the existing ones, with one exception: 4.1.1 Parsing is obsolete and has been removed. The versions are backwards compatible, so in W3C's words "content that conforms to WCAG 2.2 also conforms to WCAG 2.1 and WCAG 2.0". If your site was built to 2.1, the earlier work still counts. You have six more things to check.
+
+## The six new rules at A and AA
+
+### 1. Focus Not Obscured (2.4.11, AA)
+
+People who use a keyboard instead of a mouse move through a page with the Tab key, and they need to see where they are. This rule says the item with keyboard focus must not be entirely hidden by something you've put on the page. W3C's example is a banner stuck across the bottom of the screen: "When I move focus to items, some are hidden behind the banner and I can't see them."
+
+On a small business site that means sticky headers, cookie banners and floating chat or call buttons. **To check:** press Tab from the top of a page and keep going. If the highlighted link ever disappears behind a fixed bar, that's a fail. The fix is usually a line or two of CSS that tells the browser how much room the bar takes up, or a bar that doesn't follow you down the page.
+
+### 2. Dragging Movements (2.5.7, AA)
+
+Anything you can do by dragging must also work with a single click or tap, unless dragging is essential. W3C's example is a retiree with a hand tremor who can't hold the button down and drag accurately. The version that works gives up and down arrows to click.
+
+**To check:** look for carousels, before and after image sliders, price range sliders and maps. A carousel with previous and next buttons passes. One that only moves when you swipe it doesn't.
+
+### 3. Target Size (2.5.8, AA)
+
+This is the one that applies to every site. Things you click or tap must be at least 24 by 24 CSS pixels, or have enough space around them that a 24 pixel circle centred on each doesn't overlap its neighbour. There are exceptions, including links inside a sentence and controls the browser draws itself.
+
+When we [checked 96 UK small-business homepages](/blog/we-checked-uk-small-business-websites-for-accessibility/) in November 2026, 22% had tap targets smaller than 24 by 24 pixels. **To check:** open your site on your phone and try the smallest things on the page: social media icons, the close button on a popup, the dots under a carousel. If you have to aim, measure them.
+
+### 4. Consistent Help (3.2.6, A)
+
+If you repeat a way of getting help on several pages (a phone number, a contact link, a chat option, an FAQ link), it has to appear in the same relative order on each of them. The rule doesn't make you offer help. It says that if you do, people shouldn't have to hunt for it.
+
+**To check:** open four or five pages and look at where the phone number and contact link sit. A header and footer shared by every page will pass. Landing pages built separately from the rest of the site are where this goes wrong.
+
+### 5. Redundant Entry (3.3.7, A)
+
+Within one process, don't make people type the same information twice. What they've already given you should be filled in for them or offered to select. The exceptions are where re-entering is essential, where it's needed for security, or where the earlier answer is no longer valid.
+
+**To check:** go through your own checkout or booking form. If it asks for a delivery address and then a billing address, there should be a "same as delivery" option. If step three asks for the email address you typed in step one, that's a fail.
+
+### 6. Accessible Authentication (3.3.8, AA)
+
+Logging in must not depend on a "cognitive function test", such as remembering a password or solving a puzzle, unless there's another way through or a mechanism to help. W3C gives two examples of mechanisms that satisfy it: support for password managers, and copy and paste.
+
+**To check:** try to log in to your own site using a password manager, and try pasting a password into the field. If your login blocks paste, or asks people to retype a code they can't paste, it fails. At level AA a test that asks people to recognise objects is still allowed. A brochure site with no login has nothing to do here.
+
+## The three AAA rules
+
+AAA isn't part of AA, and it goes further than most small sites need to. But one of the three is cheap to do well.
+
+- **Focus Not Obscured (Enhanced), 2.4.12.** The focused item must be fully visible, not just partly.
+- **Focus Appearance, 2.4.13.** The focus indicator must be at least as large as a 2 pixel thick line around the item, with a contrast of at least 3:1 between the focused and unfocused states. A solid 2 pixel outline in a colour that stands out does it, and it helps every keyboard user.
+- **Accessible Authentication (Enhanced), 3.3.9.** The same as 3.3.8, without the allowance for recognising objects or images.
+
+## Which of these matter for a typical brochure site?
+
+A five-page site with a menu, a gallery and a contact form has three to check: target size, focus hidden behind a sticky header or cookie banner, and help in a consistent place. Add dragging if there's a carousel. Redundant entry and accessible authentication only come into play once the site takes bookings or orders, or has accounts.
+
+On most small sites that's a short list of fixes, not a rebuild.
+
+## The old problems are still the common ones
+
+It's worth keeping the nine new rules in proportion. The [WebAIM Million](https://webaim.org/projects/million/), which tests the top million home pages every year, found in February 2026 that 95.9% of them had detected WCAG 2 failures. Six kinds of error made up 96% of everything it found: low contrast text (on 83.9% of pages), missing alternative text for images (53.1%), missing form input labels (51%), empty links (46.3%), empty buttons (30.6%) and missing document language (13.5%). WebAIM notes that these have been the most common errors for the last seven years.
+
+None of the six is new in WCAG 2.2. Our own study found the same thing closer to home: contrast was the most common failure, on 77% of homepages. So if you haven't checked your site at all, start with our [15-minute accessibility check](/blog/is-my-website-accessible/), which covers the older rules, and then come back to this list.
+
+## Is there a WCAG 2.2 checklist PDF?
+
+W3C's own checklist is a web page rather than a PDF: [How to Meet WCAG (Quick Reference)](https://www.w3.org/WAI/WCAG22/quickref/), which you can filter by WCAG version and by level. One of its filters shows only the success criteria added in 2.2, and it gives you a link to the view you've chosen so you can send it to whoever looks after your site.
+
+## What to do next
+
+1. Run your homepage through [A11yMate's free page checker](https://a11ymate.co.uk/check/), the tool we build and used for our study. It ties each problem to its WCAG 2.2 rule.
+2. Work through the six checks above by hand. Most of them can't be judged by a tool alone.
+3. If you want to know where the law stands, read [does my UK website have to be accessible?](/blog/does-my-website-need-to-be-accessible-uk/)
+4. If you'd rather someone went through the whole site and fixed what they found, that's our [accessibility service](/services/accessibility/).
+
+*Sources: W3C's What's New in WCAG 2.2, WCAG 2 Overview and How to Meet WCAG (Quick Reference), and the WebAIM Million 2026 report, all read on 3 December 2026. This is a practical guide, not a formal audit or legal advice.*
