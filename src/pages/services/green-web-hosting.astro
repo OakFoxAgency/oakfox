@@ -94,8 +94,8 @@ const plans = [
 const serviceSchema = {
   '@type': 'Service',
   '@id': `${pageUrl}#service`,
-  name: 'Managed Green Hosting',
-  description: 'Managed green hosting for UK businesses: renewable-powered infrastructure, hands-on support and free migrations. OakFox handles setup, monitoring and maintenance on top of verified green hosting.',
+  name: 'Managed Green Web Hosting',
+  description: 'Managed green web hosting for UK businesses: renewable-powered infrastructure, hands-on support and free migrations. OakFox handles setup, monitoring and maintenance on top of verified green hosting.',
   provider: { '@id': 'https://oakfox.co.uk/#organization' },
   areaServed: ['United Kingdom', 'England', 'Scotland', 'Wales', 'Northern Ireland'],
   serviceType: 'Web hosting',
@@ -213,14 +213,14 @@ const fieldLabel = 'block text-[15px] font-semibold text-ink mb-2';
 
 <BaseLayout
   title="Green Web Hosting UK: Managed from £9.99 a Month"
-  description="Managed green web hosting for UK small businesses: renewable-powered UK data centres, daily backups, free SSL and free migration, from £9.99 a month."
+  description="Green web hosting in the UK, managed by OakFox: renewable-powered UK data centres, daily backups, free SSL and free migration, from £9.99 a month."
   schema={[serviceSchema, breadcrumbs, faqSchema]}
 >
   <PageHero
     back={{ label: 'Services', href: '/services/' }}
-    title="Managed green web hosting in the UK, from £9.99 a month."
+    title="Green web hosting in the UK, managed for you from £9.99 a month."
     accent="green"
-    intro="OakFox hosts websites on renewable-powered hosting in UK data centres from £9.99 a month, no VAT, with setup, DNS, SSL, backups and monitoring handled. Pick a plan, tell us where your site lives now, and we move it for free."
+    intro="OakFox green web hosting runs your site on renewable-powered hosting in UK data centres from £9.99 a month, no VAT, with setup, DNS, SSL, backups and monitoring handled. Pick a plan, tell us where your site lives now, and we move it for free."
     primary={{ label: 'See the plans', href: '#plans' }}
     secondary={{ label: 'Sign up', href: '#sign-up' }}
   >
@@ -267,7 +267,7 @@ const fieldLabel = 'block text-[15px] font-semibold text-ink mb-2';
       </div>
 
       <p class="mt-8 text-[15px] text-ink/65 leading-relaxed max-w-3xl">
-        No VAT to add. Still choosing between hosts? Our <a href="/blog/green-web-hosting-uk-compared/" class={link}>comparison of UK green hosts</a>
+        No VAT to add. Still choosing between hosts? Our guide <a href="/blog/green-web-hosting-uk-compared/" class={link}>comparing six green web hosts</a>
         covers the options if you'd rather run hosting yourself. Need something larger, like a busy
         e-commerce store, a high-traffic publication or dedicated infrastructure?
         <a href="/contact/?service=hosting" class={link}>Get in touch</a> for a custom quote. Want the site itself
@@ -388,7 +388,7 @@ const fieldLabel = 'block text-[15px] font-semibold text-ink mb-2';
   </section>
 
   <FaqList title="Before you sign up" items={faqs}>
-    Still deciding which kind of host you need? Our <a href="/blog/green-web-hosting-uk-compared/" class={link}>green web hosting comparison</a>
+    Still deciding which kind of host you need? <a href="/blog/green-web-hosting-uk-compared/" class={link}>The best green web hosts compared</a>
     covers the main UK providers, and <a href="/blog/carbon-neutral-vs-green-web-hosting/" class={link}>carbon neutral vs green hosting</a>
     explains why the two labels aren't the same thing.
   </FaqList>
