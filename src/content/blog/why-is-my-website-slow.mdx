@@ -1,0 +1,109 @@
+---
+title: "Why Is My Website Slow? 8 Causes, Ranked, and How to Check Each"
+seoTitle: "Why Is My Website Slow? 8 Causes and How to Check"
+description: "Why is my website slow? The eight causes we find most on UK small-business sites, ranked by how much time they cost, with a free way to check each one."
+date: 2026-12-07
+category: "Development"
+author: "OakFox"
+tags: ["website speed", "performance", "core web vitals", "page weight", "small business"]
+draft: false
+faq:
+  - q: "How do I check my website speed?"
+    a: "Put your address into Google's PageSpeed Insights. It shows two things: a lab test, where Lighthouse loads the page on a simulated mid-range phone, and field data from real Chrome visitors over the previous 28 days. If your site is too quiet to have field data, it says so. Use the field data to judge, and the lab report to find the causes."
+  - q: "What is a good website speed?"
+    a: "Google's Core Web Vitals give the targets. The main content should appear within 2.5 seconds (Largest Contentful Paint), the page should respond to a tap within 200 milliseconds (Interaction to Next Paint), and the layout shouldn't jump about (a Cumulative Layout Shift of 0.1 or less). Each is judged at the 75th percentile of visits, separately for phones and computers."
+  - q: "Why is my website slow on mobile but fine on my computer?"
+    a: "Your computer is probably fast, on broadband, and has visited the site before, so much of it is already cached. A first-time visitor on a phone downloads everything over a mobile connection with a slower processor. That's why PageSpeed Insights tests a mid-range phone. Heavy images, fonts and scripts that you never notice at your desk show up there."
+  - q: "How do I speed up a WordPress site?"
+    a: "Start with the same list as any site: resize and compress images, make sure the server compresses text, and remove plugins and widgets that add scripts to every page. Then add page caching, so the server isn't rebuilding each page for every visitor. Check the result in PageSpeed Insights after each change rather than installing several speed plugins at once."
+  - q: "Does a slow website use more energy?"
+    a: "Usually, yes. Most of a page's estimated carbon footprint comes from the data it transfers, and the same bytes cost loading time. When we took The Magpie's Tale homepage from 422 KB to 272 KB, its estimated emissions fell from 0.052 g to 0.034 g a visit. A slow server is the exception: it costs time without adding bytes."
+---
+
+Most small-business websites are slow for one of three reasons: the page is too heavy, the server is slow to answer, or something on the page stops the main content showing until it has finished. In our audit of 99 UK small-business homepages, the median page weighed 1.8 MB and images alone were 60% of everything downloaded. So for most sites the fix is fewer bytes, and you can check every cause below for free.
+
+Here are the eight causes we find, ranked by how often they're behind a slow site and how much time they cost a visitor, with how to check each one.
+
+## First, measure it properly
+
+Put your homepage into [PageSpeed Insights](https://pagespeed.web.dev/). It gives you two different things, and [Google's own explainer](https://developers.google.com/speed/docs/insights/v5/about) is clear about the difference. The top section is field data: how real Chrome visitors experienced the site over the previous 28 days. Underneath is a lab test, where Lighthouse loads the page once in a simulated environment, with a mid-range phone on a mobile network for the mobile result. Small sites often don't have enough visitors for field data, in which case you'll only see the lab test.
+
+The three numbers that matter are the [Core Web Vitals](https://web.dev/articles/vitals):
+
+| Measure | What it means | Good |
+| --- | --- | --- |
+| Largest Contentful Paint (LCP) | When the biggest image or block of text appears | 2.5 seconds or less |
+| Interaction to Next Paint (INP) | How quickly the page responds to a tap or click | 200 ms or less |
+| Cumulative Layout Shift (CLS) | How much the layout jumps about while loading | 0.1 or less |
+
+You're not alone if you fail. The [2025 Web Almanac](https://almanac.httparchive.org/en/2025/performance) found that only 48% of websites had good Core Web Vitals on phones, and 62% had a good LCP. Test on mobile, because that's where most sites fall down.
+
+## 1. Images that are far bigger than they need to be
+
+This is the cause we find most. In our [study of UK small-business websites](/blog/we-audited-100-uk-small-business-websites/), 44 of the 99 homepages downloaded more than 1 MB of images, usually full-size photographs straight from a camera or stock library, shrunk by the browser to fit a box a few hundred pixels wide. The visitor downloads the whole photo anyway.
+
+**Check:** in PageSpeed Insights, look for the image warnings in the lab report. They list each image and how much could be saved.
+
+**Fix:** resize images to the largest size they're actually shown at, and save them as WebP or AVIF. Every picture on The Magpie's Tale, the bookshop site we built, is between 17 and 65 KB.
+
+## 2. The server is slow to answer
+
+Before anything can appear, the browser has to get the first byte of the page back from your server. Google calls this Time to First Byte and suggests [0.8 seconds or less](https://web.dev/articles/ttfb), with anything over 1.8 seconds counted as poor. Google's [guide to LCP](https://web.dev/articles/optimize-lcp) budgets about 40% of the time it takes the main content to appear for it, so a slow server leaves little room for anything else. Cheap shared hosting, a WordPress site with no page caching, and visitors a long way from the server all push it up.
+
+**Check:** PageSpeed Insights shows the server response time in its lab report, and the field data shows Time to First Byte when there's enough of it.
+
+**Fix:** turn on page caching, and if that doesn't help, move host. Our guide to [web hosting in the UK](/blog/web-hosting-uk-small-business/) covers what to look for.
+
+## 3. Compression is switched off
+
+Web servers can compress text files (the page itself, stylesheets, scripts and SVG images) before sending them. It's a setting, not a code change, and on some servers it's off by default. On The Magpie's Tale it was, and switching it on shrank those files by about two thirds. On another site we picked up, a 281 KB homepage came down to 83 KB once compression was on.
+
+**Check:** PageSpeed Insights flags uncompressed text in the lab report.
+
+**Fix:** ask your host, or turn it on in the control panel. It takes minutes.
+
+## 4. Too much JavaScript, and other people's scripts
+
+Chat widgets, cookie banners, social feeds, booking embeds, sliders and tracking tags each bring their own scripts, often from someone else's server. The [Web Almanac's 2025 page weight chapter](https://almanac.httparchive.org/en/2025/page-weight) found the median mobile homepage downloads 632 KB of JavaScript. Every script also has to run on the visitor's phone, and a busy phone is slow to respond to a tap, which is what INP measures. On WordPress, every plugin that adds something to the front of the site can add more.
+
+**Check:** the lab report lists unused JavaScript and the third-party code on the page.
+
+**Fix:** list every widget and plugin and ask what each one earns. The Magpie's Tale runs on 2 KB of JavaScript, for the menu, the contact form and a fade-in, and nothing else.
+
+## 5. Web fonts
+
+Fonts are the quiet one. In our study, 43 sites loaded over 200 KB of web fonts, and several downloaded more font data than HTML, CSS and JavaScript put together. It's usually three or four weights of a typeface the visitor can barely tell apart.
+
+**Check:** in your browser's developer tools, open the Network tab, reload the page and filter by Font.
+
+**Fix:** use fewer weights, host the fonts yourself, and only include the characters you need. Splitting the fonts into a core file and an extras file was the other half of taking The Magpie's Tale from 422 KB to 272 KB, with no visible change to the design.
+
+## 6. Autoplay video in the header
+
+A video that plays behind the headline is often the heaviest thing on the page. Video and audio made up 15.7% of all the bytes in our study, concentrated in a handful of sites with autoplaying headers.
+
+**Check:** if your homepage has a moving header, it's worth checking how many megabytes it adds in the Network tab.
+
+**Fix:** a still image with a play button, or a short clip exported at the size it's shown at. Our [guide to reducing a website's carbon footprint](/blog/how-to-reduce-website-carbon-footprint/) goes through the options.
+
+## 7. The main image is loaded late
+
+Lazy loading tells the browser to wait before fetching an image until it's about to scroll into view. That's right for pictures further down, and wrong for the main image at the top. Google's advice is plain: [don't lazy-load images that are likely to be visible](https://web.dev/articles/browser-level-image-lazy-loading) when the page loads, especially the main one. The Web Almanac found about 17% of mobile pages still lazy-load it.
+
+**Check:** the lab report names the Largest Contentful Paint element and warns if it was lazy-loaded.
+
+**Fix:** remove the lazy loading from that one image. Some themes add it to every image automatically.
+
+## 8. Redirect chains
+
+If your address goes from `http` to `https`, then to `www`, then to a new page name, each hop is another round trip before anything loads. Google's LCP guide names multiple server redirects as one of the causes of a slow first byte.
+
+**Check:** type your address without `https` or `www` and watch the address bar, or look for redirects in the lab report.
+
+**Fix:** point every old version straight at the final address in one hop.
+
+## Speed and carbon are the same work
+
+Nearly every fix above removes bytes, and bytes are what a website's carbon estimate is built on. The Magpie's Tale's two changes took its estimated emissions from 0.052 g to 0.034 g a visit and its rating from A to A+, and left the page about a third lighter to download. Our [free website carbon audit](/website-carbon-audit/) breaks your homepage down into images, fonts, scripts and the rest, so you can see which of these eight causes is yours.
+
+If the list is longer than you have time for, a [fix sprint](/services/fix-sprint/) is a fixed-price week where we fix the worst of it on your existing site and re-test.
