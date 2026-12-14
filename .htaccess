@@ -28,6 +28,9 @@ RewriteRule ^(.*)$ /$1/ [R=301,L]
 # --- The sitemap is /sitemap-index.xml; Bingbot still asks for the usual name ---
 RedirectMatch 301 ^/sitemap\.xml$ https://oakfox.co.uk/sitemap-index.xml
 
+# --- Naming post folded into the branding cost post (14 Dec 2026) ---
+RedirectMatch 301 ^/blog/choosing-a-brand-name/?$ https://oakfox.co.uk/blog/how-much-does-branding-cost-uk/
+
 # --- Former ecology pages (EcoScribe closed Oct 2026) — keep permanently ---
 RedirectMatch 301 ^/services/environmental/automation/?$        https://oakfox.co.uk/services/environmental/
 RedirectMatch 301 ^/services/environmental/consultancy/?$       https://oakfox.co.uk/services/environmental/
