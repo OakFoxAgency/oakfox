@@ -1,0 +1,110 @@
+---
+title: "WordPress vs a Static Website: Which Should a Small Business Choose?"
+seoTitle: "Static Website vs WordPress for Small Business"
+description: "Static website or WordPress? How the two compare on cost, speed, security, editing and SEO for a UK small business, from a studio that builds and runs both."
+date: 2026-12-15
+category: "Development"
+author: "OakFox"
+tags: ["static website", "wordpress", "astro", "web development", "small business"]
+draft: false
+faq:
+  - q: "Is a static website better than WordPress?"
+    a: "For a typical small business brochure site, usually yes. It loads faster, costs less to host and has no database, admin login or plugins on the server to patch. WordPress is the better choice when several people need to publish in the browser every week, or the site needs plugins for a shop, bookings or memberships that would cost more to build from scratch."
+  - q: "Can I edit a static website myself?"
+    a: "Yes, if it's built for it. By default a static site is changed by whoever builds it, but an editing tool can be added on top: a headless content management system such as Sanity, Contentful or Storyblok, or a small admin made for the site. The Magpie's Tale bookshop's owners edit their events, books and opening hours themselves, with no database and no plugins."
+  - q: "Is a static website good for SEO?"
+    a: "Yes. Google says server-side or pre-rendering is a great idea because it makes a site faster for users and crawlers, and not all bots can run JavaScript. A static site sends finished HTML, so search engines can read every page straight away. WordPress does too. Rankings come down to the content, titles and speed, not which of the two you pick."
+  - q: "Is WordPress secure?"
+    a: "It can be, if it's kept up to date. WordPress's own hardening guide says older versions aren't maintained with security updates, and that common attacks target outdated plugins and software. Minor and security releases install automatically, but major releases, plugins, themes and the server's PHP version all still need someone to look after them. That ongoing work is the real cost of WordPress."
+  - q: "How much does a static website cost?"
+    a: "At OakFox, development starts from £2,500 for a static marketing site, and design from £3,500 if you need that too. Hosting can be free on a static host's free tier if you're technical, or managed by us from £9.99 a month. Because there's so little to update, many static sites need only hosting, with edits paid for as they come up."
+---
+
+For most small business brochure sites, a static website is the better choice: it loads faster, costs less to run and has almost nothing to patch. WordPress is the better choice when several people need to publish in the browser every week, or when the site depends on plugins for a shop, bookings or memberships. We build both kinds, and here is how they compare in practice.
+
+## What is a static website?
+
+A static website is a set of ready-made HTML files. They're built once, when the site is published, and the server hands the same file to every visitor. web.dev describes static rendering as "producing a separate HTML file for each URL ahead of time", which can then be served from content delivery networks close to the visitor ([web.dev, Rendering on the Web](https://web.dev/articles/rendering-on-the-web)).
+
+Static doesn't mean the site never changes, or that nothing on it can move. It means changes happen when the site is rebuilt, not each time someone visits. This site is built that way with [Astro](https://docs.astro.build/en/concepts/why-astro/), as are A11yMate's site and Béarla go Gaeilge. Chester Romans is built with Next.js set to export static files. The framework matters less than the result: plain files, ready before anyone asks for them.
+
+## What is WordPress?
+
+WordPress is a content management system: software that runs on the server, keeps your pages in a database and assembles each page when it's requested. WordPress describes itself as "built on PHP and MariaDB" and "the platform of choice for millions of sites across the web" ([wordpress.org](https://wordpress.org/about/)).
+
+On 15 December 2026, W3Techs put WordPress on 37.6% of all websites, a 57.2% share of sites using a content management system it can detect. The same survey found 34.2% of websites use none of the systems it monitors, which takes in hand-built and static sites ([W3Techs](https://w3techs.com/technologies/overview/content_management)).
+
+Its big draw is the admin screen. Log in, edit a page, press Update. And there's a plugin for almost anything.
+
+## Static website vs WordPress at a glance
+
+| | Static website | WordPress |
+|---|---|---|
+| **Speed** | Fast by default: pages are built before anyone asks | Depends on the host, theme, plugins and caching |
+| **What needs updating** | The build tools, next time the site is changed | WordPress, the theme, every plugin and the server's PHP |
+| **Hosting** | Any web server or a static host, many with free tiers | A host with PHP 8.3 or greater and MariaDB 10.11 or MySQL 8.4 or greater |
+| **Editing** | By the developer, or through an editing tool added on | A built-in admin anyone can learn |
+| **Extra features** | Built in, or from a separate service | Thousands of plugins |
+| **Ongoing effort** | Very little | Some, every month |
+
+The hosting requirements are WordPress's own recommendations ([WordPress requirements](https://wordpress.org/about/requirements/)).
+
+## Speed: static usually wins
+
+web.dev says static rendering "achieves a consistently fast TTFB, because the HTML for a page doesn't have to be dynamically generated on the server", and gives a fast first paint "as long as you limit the amount of client-side JavaScript on your pages" ([web.dev](https://web.dev/articles/rendering-on-the-web)). TTFB is the time between clicking a link and the first byte of the page arriving.
+
+A WordPress site can be quick too, but it has to earn it: decent hosting, a light theme, few plugins and page caching, so the server isn't building each page for every visitor.
+
+Astro's own documentation claims a site built with it "can load 40% faster with 90% less JavaScript" than the same site built with the most popular React framework ([Astro docs](https://docs.astro.build/en/concepts/why-astro/)). That's the project's claim about itself, so treat it as a direction rather than a promise.
+
+Our own numbers are more modest and more honest about the cause. When we rebuilt Béarla go Gaeilge as a static Astro site, its Greetings page on a phone went from 1,080 KB and a carbon grade of B to 131 KB and A+. Much of that came from loading pictures at the right size instead of full-size photos, which a well-built WordPress site could also do. Static made it easy to keep the page that light.
+
+Lighter pages also mean lower emissions, which is why speed and carbon tend to move together. Our [free website carbon audit](/website-carbon-audit/) shows where your page weight goes.
+
+## Security and maintenance: static has far less to patch
+
+This is the biggest practical difference. WordPress's [hardening guide](https://developer.wordpress.org/advanced-administration/security/hardening/) says it is "updated regularly to address new security issues", that "older versions of WordPress are not maintained with security updates", and that once a fix is released, "the information required to exploit the vulnerability is almost certainly in the public domain." It lists "old/outdated plugins and software" among the most common targets, and points out that hosts "are not responsible for the application you choose to install."
+
+Since version 3.7, WordPress applies minor and security releases automatically, but you still need to click "Update Now" for major releases, and WordPress advises backing up and checking your plugins and themes are compatible first ([Updating WordPress](https://wordpress.org/documentation/article/updating-wordpress/)). Every plugin is its own piece of software with its own updates.
+
+A static site has no database, no admin login and no plugins running on the server, so there is very little for anyone to attack or patch. It still needs hosting, a domain, an SSL certificate, a copy of its source files, and the odd content change. We set out what that costs each way in [website maintenance costs](/blog/website-maintenance-cost-uk/).
+
+## Editing: WordPress's real strength
+
+If you change your site several times a week and want to do it yourself, WordPress is hard to beat out of the box. A static site, by default, is changed by whoever builds it.
+
+There are two ways round that. One is a headless content management system, such as Sanity, Contentful or Storyblok, which gives you an editing screen while the public site stays static. That's how our [development service](/services/development/) handles clients who need to edit. The other is a small admin made for the site. The owners of The Magpie's Tale, a bookshop in Southport, edit their events, books, opening hours and pictures themselves, with no database and no plugins to keep updated.
+
+Both cost more to set up than installing WordPress with a theme. They cost less to keep running.
+
+## SEO: neither wins by itself
+
+Google says "server-side or pre-rendering is still a great idea because it makes your website faster for users and crawlers, and not all bots can run JavaScript" ([Google Search Central](https://developers.google.com/search/docs/crawling-indexing/javascript/javascript-seo-basics)). Static sites and WordPress both send finished HTML, so both are fine on that front.
+
+What ranks a small business is the content, the titles and descriptions, and a site that loads quickly. WordPress SEO plugins make the basics easy for non-technical owners. On a static site, they're built into the templates once and stay put.
+
+## Cost
+
+At OakFox, development starts from £2,500 for a static marketing site, with web design from £3,500 if you need that as well. Static hosts such as Cloudflare Pages have generous free tiers, but they assume you're comfortable with DNS and a build pipeline; we explain who that suits in [why most small businesses shouldn't self-host on Cloudflare Pages](/blog/cloudflare-pages-vs-managed-green-hosting/). Our managed hosting is from £9.99 a month.
+
+WordPress can be cheaper to start, especially with a ready-made theme, but it needs looking after every month. Our care plan, which covers updates, a monthly report and an hour of edits, is from £79 a month. Premium plugins and themes usually add yearly licences on top. Whether you do that work yourself or pay someone is the trade-off in [managed hosting vs DIY](/blog/managed-green-hosting-vs-diy/).
+
+## When WordPress is the right choice
+
+- Several people publish often, such as a daily blog or news section.
+- You need a shop, bookings or memberships, and a plugin does the job well.
+- You already have a WordPress site that works and is kept up to date. We don't rebuild a working setup just to change technology.
+- You want any number of freelancers to be able to pick the site up.
+
+## When a static site is the right choice
+
+- It's a brochure site: services, about, prices, contact, changing a few times a month or less.
+- Speed, low carbon and accessibility matter to you.
+- Nobody in the business wants to apply updates or worry about plugins.
+- You're happy to ask us for changes, or to use a simple editing screen we add.
+
+## What we'd do
+
+For a small business with a handful of pages that change now and then, we build static. It's faster, there's less to go wrong, and the running costs stay low for years. If the site is really a publishing operation or a shop, WordPress or a dedicated platform usually earns its upkeep, and we'll say so.
+
+Not sure how your current site measures up? Our [free website carbon audit](/website-carbon-audit/) shows your page weight, emissions and what's making the page heavy, whichever system it runs on.
