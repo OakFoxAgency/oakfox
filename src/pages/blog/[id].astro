@@ -44,6 +44,9 @@ const quotePosts = [
   'web-hosting-uk-small-business',
   'how-much-does-a-logo-cost-uk',
 ];
+// Any later post with "cost" or "price" in its address gets the box too, so a new price article
+// can't be published without it (the maintenance and redesign cost posts were, Dec 2026).
+const wantsQuote = quotePosts.includes(post.id) || /(^|-)(cost|costs|price|prices|pricing)(-|$)/.test(post.id);
 const articleUrl = `https://oakfox.co.uk/blog/${post.id}`;
 const articleSchema = {
   '@type': 'BlogPosting',
@@ -194,7 +197,7 @@ if (post.data.howto) {
         <div class="prose-oak prose prose-lg max-w-[68ch]">
           <Content />
         </div>
-        {quotePosts.includes(post.id) && (
+        {wantsQuote && (
           <aside class="mt-12 max-w-[68ch] rounded-2xl bg-moss p-7 md:p-9" aria-labelledby="quote-box-heading">
             <h2 id="quote-box-heading" class="text-2xl font-semibold tracking-tight text-ink">Want a price for your project?</h2>
             <p class="mt-3 text-[17px] text-ink/80 leading-relaxed">
