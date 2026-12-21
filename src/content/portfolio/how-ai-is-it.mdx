@@ -1,0 +1,47 @@
+---
+title: "How AI Is It?"
+seoTitle: "How AI Is It? An AI Checker With No AI In It"
+description: "A free checker that reads writing, documents, pictures and web pages for the usual signs of AI and says how AI they look, with the reasons for and against. Built by OakFox, and dressed as exactly the kind of website it looks for."
+seoDescription: "How AI Is It?, built by OakFox: a free checker that counts the signs of AI in writing, files and web pages. Nothing is uploaded, and it shows its reasons."
+category: "development"
+thumbnail: "/images/how-ai-is-it/hero.png"
+date: 2026-11-19
+featured: false
+tags: ["development", "design", "product", "tooling"]
+client: "OakFox (in-house tool)"
+outcomes:
+  - "A free checker for writing, documents, pictures and web pages, with no account and no upload: your files are read in your own browser"
+  - "Every reading comes with its reasons for and against, and a plain warning that it may be wrong"
+  - "Tested on 4,616 pieces of writing, with the results published: about three in four AI pieces flagged, and about 3 in every 100 written by people flagged wrongly"
+---
+
+[How AI Is It?](https://howaiisit.co.uk) is a free website that reads a piece of writing, a document, a picture or a web page and tells you how AI it looks, as a percentage, with the reasons for and against. There is no AI inside it. It counts.
+
+## The Problem
+
+Most AI detectors hand you a number and ask you to trust it. You can't see what the number is made of, you can't argue with it, and you usually have to upload the thing you're worried about to get it.
+
+We wanted the opposite: a checker that shows its working, keeps your file on your own device, and says clearly that it can be wrong.
+
+## How It Works
+
+- **Writing** is read for the habits chatbots lean on, weighed against the signs of a human hand. Every one of them is listed, with examples, on the site's [tells page](https://howaiisit.co.uk/tells/).
+- **Documents** are opened in the browser: PDFs, Word, PowerPoint, spreadsheets, ebooks, emails and plain text.
+- **Pictures** are read from what the file says about itself: content credentials, the label a generator leaves behind, or the details a camera records. A picture with none of those gets "nothing to go on", not a guess.
+- **Web pages** are fetched and read twice, once for the words and once for the code, where website builders and default templates leave marks of their own.
+
+Writing, documents and pictures never leave your browser. Only a web address goes to our server, because something has to fetch the page.
+
+## Design Decisions
+
+The site is dressed as a business software landing page: the gradient headline, the funding banner, the "Book a demo" button, three price plans that all cost £0 and testimonials labelled as invented. Red handwritten notes point at each cliché and name it. Then the checker reads its own page and gives it the score it deserves.
+
+The joke stops where it matters. The warning beside every result and the questions at the bottom are written straight.
+
+## Honest About Its Limits
+
+A count of habits is easy to get past, and it can be unfair to formal writing. So we tested it and published the result on the site's [accuracy page](https://howaiisit.co.uk/accuracy/). On 4,616 pieces of writing, some from AI models and some written by people before chatbots existed, it flagged about three in four of the AI pieces and wrongly flagged about 3 in every 100 written by people.
+
+That is why the figure is called a reading, not a verdict, and why the reasons come with it.
+
+[Try it on something you've read today](https://howaiisit.co.uk)
