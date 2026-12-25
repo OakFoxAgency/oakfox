@@ -67,6 +67,9 @@ foreach (['us', 'um', 'uc'] as $k) {
     $v = $clean($in[$k] ?? '');
     if ($v !== '') $row[$k] = $v;
 }
+// Google's marker on links in its AI answers (?googsrc=ai-uk): a short word, nothing about the person.
+$gs = strtolower((string) ($in['gs'] ?? ''));
+if (preg_match('/^[a-z0-9_-]{1,24}$/', $gs)) $row['gs'] = $gs;
 
 $event = '';
 if ($kind === 'pv') {
